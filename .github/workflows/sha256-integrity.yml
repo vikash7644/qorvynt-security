@@ -1,0 +1,47 @@
+name: SHA-256 Integrity Manifest
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sha256:
+    name: Generate SHA-256 manifest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Generate manifest for tracked files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p security-artifacts
+          git ls-files -z \
+            | while IFS= read -r -d '' file; do
+                [[ -f "$file" ]] || continue
+                sha256sum -- "$file"
+              done             | LC_ALL=C sort -k2 > security-artifacts/SHA256SUMS.txt
+          test -s security-artifacts/SHA256SUMS.txt
+
+      - name: Verify generated manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum --check security-artifacts/SHA256SUMS.txt
+
+      - name: Upload manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: qorvynt-sha256-manifest
+          path: security-artifacts/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30

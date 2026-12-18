@@ -15,6 +15,10 @@ The review is intended to cover:
 - Cloud API input validation, isolation, rate limiting, secrets, and abuse controls
 - Dependencies, build workflows, release artifacts, and supply-chain integrity
 
+## Git object format and file checksums
+
+This repository uses Git's SHA-256 object format. This is separate from the SHA-256 checksums generated for files and release artifacts. Some Git clients and GitHub Actions checkout versions still assume SHA-1 object IDs; the integrity workflow therefore uses Git's explicit `--object-format=sha256` clone mode instead of `actions/checkout`.
+
 ## Hash policy
 
 Use **SHA-256** for file-integrity checksums and release artifact digests. Do not use SHA-1 for new integrity workflows. A checksum alone does not prove who produced an artifact; releases should also be authenticated with a trusted signing mechanism.

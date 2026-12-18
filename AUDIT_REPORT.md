@@ -8,6 +8,22 @@
 
 This repository has been initialized to organize QORVYNT security work. No independent third-party audit, penetration test, or certification has been performed as part of this report. Do not describe QORVYNT as audited or security-certified on the basis of this file.
 
+## Automated validation snapshot
+
+Review target: QORVYNT feature branch commit `b161666b0b4f3391907469f569f4c5b63aeefd6c`.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Standalone QVM Core (check, tests, WASM, formatting) | Passed | https://github.com/vikash7644/zenvora-lang/actions/runs/50363171502 |
+| QORVYNT CI | Passed | https://github.com/vikash7644/zenvora-lang/actions/runs/50363171513 |
+| Cloud Worker CI | Passed | https://github.com/vikash7644/zenvora-lang/actions/runs/50363171645 |
+| Packaged compiler validation | Passed | https://github.com/vikash7644/zenvora-lang/actions/runs/50363171642 |
+| CodeQL security analysis | In progress at report update | https://github.com/vikash7644/zenvora-lang/actions/runs/50363171379 |
+| Bytecode v2 fuzzing | In progress at report update | https://github.com/vikash7644/zenvora-lang/actions/runs/50363171425 |
+| SHA-256 integrity manifest | Passed | https://github.com/vikash7644/qorvynt-security/actions/runs/50363425214 |
+
+These automated checks are supporting evidence only. They do not constitute an independent third-party audit or prove the absence of vulnerabilities.
+
 ## Review areas
 
 | Component | Review status | Evidence required |

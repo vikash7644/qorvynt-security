@@ -22,7 +22,8 @@ This repository has been initialized to organize QORVYNT security work. No indep
 
 ## Findings
 
-- [QVM-001 — Unbounded nested runtime values can exhaust the host stack](findings/QVM-001-value-nesting-stack-overflow.md): preliminary Medium-severity source finding. A remediation was committed to the QORVYNT feature branch; CI validation is pending. This is not yet marked verified.
+- [QVM-001 — Unbounded nested runtime values can exhaust the host stack](findings/QVM-001-value-nesting-stack-overflow.md): Medium-severity source finding, fixed in the feature branch; standalone QVM CI passed.
+- [CLOUD-001 — Public compile endpoint has no application-level rate limit](findings/CLOUD-001-public-compile-no-rate-limits.md): Medium-severity conditional deployment risk; currently mitigated by the missing compiler service binding, but must be addressed before public compiler deployment.
 
 For each confirmed finding, record:
 - Unique ID, severity, affected commit/version

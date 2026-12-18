@@ -22,7 +22,7 @@ This repository has been initialized to organize QORVYNT security work. No indep
 
 ## Findings
 
-No findings are recorded yet. This does **not** mean no vulnerabilities exist; it means a documented review has not been completed.
+- [QVM-001 — Unbounded nested runtime values can exhaust the host stack](findings/QVM-001-value-nesting-stack-overflow.md): preliminary Medium-severity source finding. A remediation was committed to the QORVYNT feature branch; CI validation is pending. This is not yet marked verified.
 
 For each confirmed finding, record:
 - Unique ID, severity, affected commit/version

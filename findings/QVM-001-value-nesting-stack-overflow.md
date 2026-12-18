@@ -3,7 +3,7 @@
 - **Severity:** Medium (preliminary; denial-of-service impact)
 - **Component:** Standalone QVM core and embedded QVM core
 - **Affected review baseline:** `feat/qorvynt-free-cloud-foundation` at the pre-fix source reviewed on 2026-12-19
-- **Status:** Fix committed; automated validation pending
+- **Status:** Fix committed; standalone QVM CI passed
 
 ## Summary
 
@@ -29,7 +29,7 @@ The feature branch now:
 
 **Fix branch:** https://github.com/vikash7644/zenvora-lang/tree/feat/qorvynt-free-cloud-foundation
 
-**Validation:** GitHub Actions were queued for the updated branch when this report was written. Do not mark the finding verified until the standalone QVM tests, compiler/package checks, and relevant CI jobs complete successfully.
+**Validation:** The standalone QVM Core workflow passed on the updated feature branch, including Rust check, unit tests, WebAssembly check, and formatting check: https://github.com/vikash7644/zenvora-lang/actions/runs/50363171502. Broader compiler CI, CodeQL, and fuzz runs were still in progress at the time of this update.
 
 ## Residual considerations
 

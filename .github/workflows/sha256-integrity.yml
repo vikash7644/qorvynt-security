@@ -22,9 +22,8 @@ jobs:
         run: |
           set -euo pipefail
           auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          git -c "http.extraheader=AUTHORIZATION: basic $auth" clone \
-            --object-format=sha256 --no-checkout --depth=1 \
-            "https://github.com/${GITHUB_REPOSITORY}.git" source
+          git init --object-format=sha256 source
+          git -C source remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
           git -C source -c "http.extraheader=AUTHORIZATION: basic $auth" \
             fetch --no-tags --depth=1 origin "$GITHUB_REF"
           git -C source checkout --detach FETCH_HEAD

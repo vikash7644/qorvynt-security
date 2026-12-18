@@ -15,13 +15,22 @@ jobs:
     name: Generate SHA-256 manifest
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
-          persist-credentials: false
+      - name: Clone SHA-256 object-format repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" clone \
+            --object-format=sha256 --no-checkout --depth=1 \
+            "https://github.com/${GITHUB_REPOSITORY}.git" source
+          git -C source -c "http.extraheader=AUTHORIZATION: basic $auth" \
+            fetch --no-tags --depth=1 origin "$GITHUB_REF"
+          git -C source checkout --detach FETCH_HEAD
 
       - name: Generate manifest for tracked files
+        working-directory: source
         shell: bash
         run: |
           set -euo pipefail
@@ -30,10 +39,12 @@ jobs:
             | while IFS= read -r -d '' file; do
                 [[ -f "$file" ]] || continue
                 sha256sum -- "$file"
-              done             | LC_ALL=C sort -k2 > security-artifacts/SHA256SUMS.txt
+              done \
+            | LC_ALL=C sort -k2 > security-artifacts/SHA256SUMS.txt
           test -s security-artifacts/SHA256SUMS.txt
 
       - name: Verify generated manifest
+        working-directory: source
         shell: bash
         run: |
           set -euo pipefail
@@ -43,6 +54,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: qorvynt-sha256-manifest
-          path: security-artifacts/SHA256SUMS.txt
+          path: source/security-artifacts/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
